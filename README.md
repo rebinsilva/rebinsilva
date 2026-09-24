@@ -21,6 +21,12 @@ with CUDA performance optimization and ML compiler work in industry.
   the user supplies a set to reduce, an evaluation function and a constraint/resolve
   function, and the search strategy is reused unchanged. Instantiated on **MCR**, **TOP**
   and **MAPF**. *Submitted to ICRA 2027.* [Repo →](https://github.com/rebinsilva/DeltaPath)
+- **K-core decomposition using GPU.** First GPU algorithm for batch-dynamic k-core
+  maintenance, with the same correctness guarantees as CPU algorithms — updates core
+  numbers incrementally instead of re-running static decomposition on graph changes.
+  Applied to k-core edge minimization for large-scale graph mining, giving **~1.5x
+  speedup** over prior work. *B.Tech + M.Tech thesis, IIT Madras, 2022 — advised by Prof.
+  Rupesh Nasre.* [Repo →](https://github.com/rebinsilva/K-core)
 - **Low-precision LLM inference (MX / Microscaling).** Quantized **Llama-3.2-1B** linear
   layers and KV cache to **MXFP4 / MXFP6**, and added **E5M3 shared-scale support to the MX
   CUDA kernels**, raising 4-bit accuracy from **26.4% to 33.2%** (FP32 baseline 57.27%;
