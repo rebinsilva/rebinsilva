@@ -11,16 +11,19 @@ with CUDA performance optimization and ML compiler work in industry.
 
 ## Research
 
-- **ΔSearch — Solving Subgraph Extraction Problems.** Anytime exact and approximate solver
-  for NP subgraph problems. Matches or surpasses state-of-the-art heuristics on **MPS,
-  UFLP and PCVC** at similar runtime; reaches **~89% of SOTA solution quality** on the
-  remaining problems with no problem-specific tuning; search-space pruning for exact
-  solvers gives **~2.6x median speedup** (on MPS). *Under submission.*
+- **ΔSearch — A Subgraph Extraction Optimizations Framework.** A declarative DSL for
+  subgraph extraction that lowers programs to **anytime, exact and hybrid solvers**, built
+  as a C++20 framework with a pybind11 Python front-end and a multithreaded
+  branch-and-bound exact solver, parallelized with a load-balancing task pool in which
+  running searches donate subtrees. Outperforms two state-of-the-art metaheuristics on
+  **UFLP** (3 of 4 instance families) and finds cheaper covers than Local Ratio on **every
+  PCVC instance**; the DSL's reduction rules raise exact-solver speed **15.2x on UFLP and
+  1.73x on MPS** (geometric mean). *Under review, PLDI 2027.*
 - **ΔPath — A General Framework for Solving Path Planning Problems.** General framework for
   discrete, graph-based path planning, inspired by Delta Debugging from program testing:
   the user supplies a set to reduce, an evaluation function and a constraint/resolve
   function, and the search strategy is reused unchanged. Instantiated on **MCR**, **TOP**
-  and **MAPF**. *Submitted to ICRA 2027.* [Repo →](https://github.com/rebinsilva/DeltaPath)
+  and **MAPF**. *Under review, ICRA 2027.* [Repo →](https://github.com/rebinsilva/DeltaPath)
 - **K-core decomposition using GPU.** First GPU algorithm for batch-dynamic k-core
   maintenance, with the same correctness guarantees as CPU algorithms — updates core
   numbers incrementally instead of re-running static decomposition on graph changes.
@@ -52,10 +55,17 @@ with CUDA performance optimization and ML compiler work in industry.
 - **General Motors – Cruise**, Machine Learning Engineer Intern, AI Compilers — Jun 2026 –
   Sep 2026, Sunnyvale, CA. PyTorch compilation pipeline work: **1.5x** pipeline speedup,
   **3.51x** FxGraph/ONNX export tracing via submodule-level caching, plus stable graph
-  partitioning.
-- **KLA Corporation**, HPC Engineer — Jun 2022 – Sep 2023
-- **Adobe**, Research Intern — May 2021 – Jul 2021
-- **Maximl**, SDE Intern — May 2019 – Jul 2019
+  partitioning; kept LLM-generated code from overfitting one example by gating it with
+  held-out validation tests written first.
+- **KLA Corporation**, HPC Engineer — Jun 2022 – Sep 2023, Chennai. GPU feature computation
+  and image alignment at **5x** CPU speed for the production wafer-defect classification
+  engine; co-designed a CUDA DL framework at **over 2x** TensorFlow + XLA speed, with
+  mixed-precision custom ops beating TensorFlow quantization and AutoTVM-tuned baselines;
+  taught the company-wide CUDA course.
+- **Adobe**, Research Intern — May 2021 – Jul 2021. MCTS-based automated data-storytelling
+  engine.
+- **Maximl**, SDE Intern — May 2019 – Jul 2019. Code protection for a CI/CD pipeline via a
+  modified Python interpreter at ~1% runtime overhead.
 - **PhD, Computer Science**, UC Riverside — Sep 2023 – Jun 2028 (expected), GPA 4.0/4.0,
   advised by Prof. Rajiv Gupta
 - **B.Tech + M.Tech**, IIT Madras — GPA 8.86/10, advised by Prof. Rupesh Nasre
@@ -77,10 +87,11 @@ with CUDA performance optimization and ML compiler work in industry.
 ## Tech Stack
 
 <!-- stack:begin -->
-**Languages** · C · C++ · Python · Java · SQL · Bash · Lua · OCaml · LaTeX
-**GPU & parallel** · CUDA · Thrust/CUB · OpenMP · MPI · OpenCL · SYCL
-**ML & compilers** · PyTorch · ONNX · TensorFlow · LLVM · AutoTVM
-**Systems & tooling** · Linux (Arch) · Git · Docker · Make · gdb · Nsight Compute/Systems · GTIRB · Neovim · Coq · F*
+**Languages** · C · C++ · Python · Java · SQL · Bash · Perl · Lua · OCaml · LaTeX
+**GPU & parallel** · CUDA · PTX · SASS · Thrust/CUB · cuDNN · OpenMP · MPI · Slurm · OpenCL · SYCL
+**ML & compilers** · PyTorch · ONNX · TensorFlow · TensorRT · scikit-learn · NumPy · SciPy · CuPy · LLVM · AutoTVM
+**Profiling** · Nsight Compute/Systems · Intel VTune · Linux perf
+**Systems & tooling** · Linux (Arch) · Git · Docker · Make · gdb · GTIRB · Neovim · Coq · F* · Claude Code · Cursor
 <!-- stack:end -->
 
 ---
